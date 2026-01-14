@@ -1,0 +1,133 @@
+
+:root {
+    --red: hsl(0, 78%, 62%);
+    --cyan: hsl(180, 62%, 55%);
+    --orange: hsl(34, 97%, 64%);
+    --blue: hsl(212, 86%, 64%);
+    --very-dark-blue: hsl(234, 12%, 34%);
+    --grayish-blue: hsl(229, 6%, 66%);
+    --very-light-gray: hsl(0, 0%, 98%);
+    --font-size-body: 0.9375rem; 
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--very-light-gray);
+    color: var(--very-dark-blue);
+    line-height: 1.6;
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    max-width: 69.375rem; 
+    width: 100%;
+}
+
+
+.header {
+    text-align: center;
+    margin-block-end: 4rem; 
+}
+
+.header-subtitle {
+    font-size: 1.5rem;
+    font-weight: 200;
+    color: var(--grayish-blue);
+}
+
+.header-title {
+    font-size: 2.25rem;
+    font-weight: 600;
+    margin-block-end: 1rem;
+}
+
+.header-description {
+    max-width: 31.25rem;
+    margin-inline: auto; 
+    color: var(--grayish-blue);
+}
+
+.cards-grid {
+    display: grid;
+    gap: 1.875rem;
+    grid-template-columns: 1fr; 
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    inline-size: 100%;
+    block-size: 4px;
+}
+
+.card-cyan::before { background-color: var(--cyan); }
+.card-red::before { background-color: var(--red); }
+.card-orange::before { background-color: var(--orange); }
+.card-blue::before { background-color: var(--blue); }
+
+.card-title {
+    font-size: 1.25rem;
+    margin-block-end: 0.5rem;
+}
+
+.card-text {
+    font-size: 0.8125rem;
+    color: var(--grayish-blue);
+    margin-block-end: 2rem;
+}
+
+.card-icon {
+    align-self: flex-end; 
+    width: 4rem;
+    height: 4rem;
+}
+
+@media (min-width: 64em) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+    }
+
+    .card-cyan {
+        grid-row: span 2;
+    }
+
+    .card-blue {
+        grid-column: 3;
+        grid-row: span 2;
+    }
+
+    .center-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+    }
+}
